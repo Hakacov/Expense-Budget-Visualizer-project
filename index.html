@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Track daily spending, visualize expenses by category, and manage monthly budgets." />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ─── HEADER / BALANCE DISPLAY ─────────────────────────────────────────── -->
+  <header role="banner">
+    <div class="header-top">
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">🌙</button>
+    </div>
+    <div id="balance-display" aria-label="Current balance">
+      <span id="balance-label">Total Spent</span>
+      <span id="balance-amount" aria-live="polite" aria-atomic="true">$0.00</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ─── TRANSACTION FORM ──────────────────────────────────────────────── -->
+    <section id="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add Transaction</h2>
+
+      <form id="transaction-form" novalidate aria-label="Add or edit a transaction">
+
+        <!-- Item Name -->
+        <div class="field-group">
+          <label for="item-name">Item Name <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="item-name"
+            name="item-name"
+            placeholder="e.g. Lunch, Bus ticket"
+            required
+            aria-required="true"
+            aria-describedby="item-name-error"
+          />
+          <span id="item-name-error" class="field-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Amount -->
+        <div class="field-group">
+          <label for="amount">Amount <span aria-hidden="true">*</span></label>
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            min="0.01"
+            step="0.01"
+            placeholder="0.00"
+            required
+            aria-required="true"
+            aria-describedby="amount-error"
+          />
+          <span id="amount-error" class="field-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <!-- Category -->
+        <div class="field-group">
+          <label for="category">Category <span aria-hidden="true">*</span></label>
+          <select
+            id="category"
+            name="category"
+            required
+            aria-required="true"
+            aria-describedby="category-error"
+          >
+            <option value="">-- Select category --</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+          <span id="category-error" class="field-error" role="alert" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" id="submit-btn" aria-label="Save transaction">Add Transaction</button>
+        <button type="button" id="cancel-edit-btn" class="hidden" aria-label="Cancel editing transaction">Cancel Edit</button>
+
+      </form>
+
+      <div id="limit-control">
+        <label for="spend-limit">Highlight if over ($)</label>
+        <input type="number" id="spend-limit" min="0.01" step="0.01" placeholder="e.g. 50" aria-label="Spending limit per item" />
+      </div>
+    </section>
+
+    <!-- ─── CHART SECTION ─────────────────────────────────────────────────── -->
+    <section id="chart-section" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Spending by Category</h2>
+      <canvas id="spending-chart" role="img" aria-label="Pie chart showing spending breakdown by category"></canvas>
+    </section>
+
+    <!-- ─── TRANSACTION LIST ──────────────────────────────────────────────── -->
+    <section id="list-section" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">Transaction History</h2>
+        <div id="sort-controls" aria-label="Sort transactions">
+          <label for="sort-select" class="visually-hidden">Sort by</label>
+          <select id="sort-select" aria-label="Sort transactions by">
+            <option value="newest">Newest first</option>
+            <option value="amount-desc">Amount: High → Low</option>
+            <option value="amount-asc">Amount: Low → High</option>
+            <option value="category">Category A–Z</option>
+          </select>
+        </div>
+      </div>
+      <ul id="transaction-list" aria-label="List of transactions" aria-live="polite">
+        <li class="empty-state">No transactions recorded yet.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ─── NOTIFICATION TOAST ───────────────────────────────────────────────── -->
+  <div id="notification" aria-live="polite" aria-atomic="true" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
